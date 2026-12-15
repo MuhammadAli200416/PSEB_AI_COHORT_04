@@ -1,62 +1,25 @@
-# Mini Task/Ticket Tracker (Class 5 Starter Repo)
+# PSEB AI Cohort 04
 
-Starter repository for Module 1 Class 5 (TA-led Integration Sprint).
+My coursework and projects for the PSEB AI Cohort 04. Each project lives in its own folder with its own `README.md`, `requirements.txt`, `.env.example` and virtual environment.
 
-## Setup (from inside `08_class5_starter_repo/`)
+## Projects
 
-*(Tip: if you already activated `week1/day2/.venv`, you can reuse it via `source ../.venv/bin/activate` on macOS/Linux or `source ../.venv/Scripts/activate` on Windows Git Bash, or create a standalone `.venv` below.)*
+| # | Project | Module / Class | Stack |
+|---|---|---|---|
+| 1 | [Mini Task/Ticket Tracker](module1-class5-task-tracker/) | Module 1, Class 5 | FastAPI, SQLite, Streamlit, pytest |
 
-### Option A: Standard Python `venv` + `pip`
+## Working on a project
+
 ```bash
-python -m venv .venv
-source .venv/bin/activate   # Windows Git Bash: source .venv/Scripts/activate | PowerShell: .venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-```
-Then create `.env` (in VS Code: create `.env` and copy the 2 lines from `.env.example`, or run `cp .env.example .env`).
-
-### Option B: `uv`
-```bash
-uv venv
-source .venv/bin/activate
-uv pip install -r requirements.txt
+cd module1-class5-task-tracker
 ```
 
-## Run the App (Two Terminals, activate `.venv` in both!)
-Start the FastAPI backend (Terminal 1):
-```bash
-uvicorn app.main:app --reload
-```
-*(Why `app.main:app`? Because `app/` has an `__init__.py` file, making it a Python package!)*  
-Open Swagger API docs at `http://127.0.0.1:8000/docs`.
+Then follow that project's README for setup, running and tests.
 
-Start the Streamlit UI (Terminal 2 — remember to activate `.venv` first):
-```bash
-streamlit run ui/streamlit_app.py
-```
-- Browser UI: `http://localhost:8501`
-- Inspect `tickets.db`: install **SQLite Viewer** (`qwtel.sqlite-viewer`) in VS Code, or run `sqlite3 -header -column tickets.db "SELECT * FROM tickets;"`.
+## Adding a new project
 
-## Run Tests
-```bash
-pytest -v
-```
-Expected result: **8 passed** (covers create/list, update, invalid priority/status/empty title -> 422, and 404 on a missing ticket).
-Tests use pytest's `tmp_path`, so they never touch your real `tickets.db`.
+1. Create a folder named `moduleX-classY-short-name/`.
+2. Give it its own `README.md`, `requirements.txt` and `.env.example`.
+3. Add a row to the table above.
 
-## API Summary
-| Method | Path | Description |
-|---|---|---|
-| GET | `/health` | Returns `{"status": "ok"}` |
-| POST | `/tickets` | Create a ticket (201); empty title or invalid priority -> 422 |
-| GET | `/tickets` | List tickets, newest first |
-| PATCH | `/tickets/{id}` | Update `status` and/or `priority`; 404 if the ID does not exist, 422 on invalid values |
-
-## Project Layout
-- `app/schemas.py` - Pydantic request/response models (validation)
-- `app/db.py` - all parameterized SQLite queries
-- `app/main.py` - FastAPI routes
-- `ui/streamlit_app.py` - Streamlit UI (create tickets, view tickets, change status)
-- `tests/test_tickets.py` - pytest suite
-
-## Git Notes
-`.env`, `.venv/`, `__pycache__/` and `*.db` are in `.gitignore` and must never be committed.
+`.env`, `.venv/`, `__pycache__/` and `*.db` are ignored repo-wide and must never be committed.
