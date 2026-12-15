@@ -9,7 +9,7 @@ from pathlib import Path
 
 from fastapi.testclient import TestClient
 
-# Add the `08_class5_starter_repo/` folder to `sys.path` so `from app.main import create_app` works.
+# Add the project folder (`module1-class5-task-tracker/`) to `sys.path` so `from app.main import create_app` works.
 STARTER_ROOT = Path(__file__).resolve().parents[1]
 if str(STARTER_ROOT) not in sys.path:
     sys.path.insert(0, str(STARTER_ROOT))
