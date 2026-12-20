@@ -7,6 +7,7 @@ My coursework and projects for the PSEB AI Cohort 04. Each project lives in its 
 | # | Project | Module / Class | Stack |
 |---|---|---|---|
 | 1 | [Mini Task/Ticket Tracker](module1-class5-task-tracker/) | Module 1, Class 5 | FastAPI, SQLite, Streamlit, pytest |
+| 2 | [Karachi Housing Finder](module2-class5-karachi-housing-finder/) | Module 2, Take-Home (Assignment 2) | Pandas, NumPy, SQLite, Streamlit, Seaborn, pytest |
 
 ## Working on a project
 
