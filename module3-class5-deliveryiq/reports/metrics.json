@@ -1,0 +1,201 @@
+{
+  "rows": {
+    "train": 180,
+    "validation": 60,
+    "test": 60
+  },
+  "scoreboard_cutoff": 0.35,
+  "scoreboard": [
+    {
+      "Model": "DummyClassifier",
+      "Best Params": "-",
+      "TN": 53,
+      "FP": 0,
+      "FN": 7,
+      "TP": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "avg_precision": 0.12
+    },
+    {
+      "Model": "LogisticRegression",
+      "Best Params": "C=10.0",
+      "TN": 51,
+      "FP": 2,
+      "FN": 1,
+      "TP": 6,
+      "precision": 0.75,
+      "recall": 0.86,
+      "f1": 0.8,
+      "avg_precision": 0.76
+    },
+    {
+      "Model": "DecisionTree",
+      "Best Params": "max_depth=3",
+      "TN": 48,
+      "FP": 5,
+      "FN": 2,
+      "TP": 5,
+      "precision": 0.5,
+      "recall": 0.71,
+      "f1": 0.59,
+      "avg_precision": 0.41
+    },
+    {
+      "Model": "RandomForest",
+      "Best Params": "max_depth=3",
+      "TN": 50,
+      "FP": 3,
+      "FN": 2,
+      "TP": 5,
+      "precision": 0.62,
+      "recall": 0.71,
+      "f1": 0.67,
+      "avg_precision": 0.74
+    }
+  ],
+  "winner": "LogisticRegression",
+  "chosen_cutoff": 0.35,
+  "cutoff_comparison": [
+    {
+      "cutoff": 0.2,
+      "TN": 48,
+      "FP": 5,
+      "FN": 1,
+      "TP": 6,
+      "precision": 0.55,
+      "recall": 0.86,
+      "f1": 0.67
+    },
+    {
+      "cutoff": 0.25,
+      "TN": 49,
+      "FP": 4,
+      "FN": 1,
+      "TP": 6,
+      "precision": 0.6,
+      "recall": 0.86,
+      "f1": 0.71
+    },
+    {
+      "cutoff": 0.3,
+      "TN": 51,
+      "FP": 2,
+      "FN": 1,
+      "TP": 6,
+      "precision": 0.75,
+      "recall": 0.86,
+      "f1": 0.8
+    },
+    {
+      "cutoff": 0.35,
+      "TN": 51,
+      "FP": 2,
+      "FN": 1,
+      "TP": 6,
+      "precision": 0.75,
+      "recall": 0.86,
+      "f1": 0.8
+    },
+    {
+      "cutoff": 0.4,
+      "TN": 51,
+      "FP": 2,
+      "FN": 1,
+      "TP": 6,
+      "precision": 0.75,
+      "recall": 0.86,
+      "f1": 0.8
+    },
+    {
+      "cutoff": 0.5,
+      "TN": 51,
+      "FP": 2,
+      "FN": 4,
+      "TP": 3,
+      "precision": 0.6,
+      "recall": 0.43,
+      "f1": 0.5
+    }
+  ],
+  "mistakes": {
+    "false_alarm_FP": [
+      {
+        "distance_km": 6.8,
+        "item_count": 5,
+        "estimated_prep_mins": 13,
+        "is_rainy": 0,
+        "is_peak_hour": 1,
+        "actual": 0,
+        "prob_late": 0.7
+      }
+    ],
+    "missed_late_FN": [
+      {
+        "distance_km": 3.4,
+        "item_count": 5,
+        "estimated_prep_mins": 13,
+        "is_rainy": 0,
+        "is_peak_hour": 0,
+        "actual": 1,
+        "prob_late": 0.005
+      }
+    ]
+  },
+  "subgroups": {
+    "is_rainy=0": {
+      "orders": 48,
+      "late": 6,
+      "TN": 40,
+      "FP": 2,
+      "FN": 1,
+      "TP": 5,
+      "precision": 0.71,
+      "recall": 0.83,
+      "f1": 0.77
+    },
+    "is_rainy=1": {
+      "orders": 12,
+      "late": 1,
+      "TN": 11,
+      "FP": 0,
+      "FN": 0,
+      "TP": 1,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "is_peak_hour=0": {
+      "orders": 38,
+      "late": 2,
+      "TN": 36,
+      "FP": 0,
+      "FN": 1,
+      "TP": 1,
+      "precision": 1.0,
+      "recall": 0.5,
+      "f1": 0.67
+    },
+    "is_peak_hour=1": {
+      "orders": 22,
+      "late": 5,
+      "TN": 15,
+      "FP": 2,
+      "FN": 0,
+      "TP": 5,
+      "precision": 0.71,
+      "recall": 1.0,
+      "f1": 0.83
+    }
+  },
+  "sealed_test": {
+    "TN": 51,
+    "FP": 2,
+    "FN": 2,
+    "TP": 5,
+    "precision": 0.71,
+    "recall": 0.71,
+    "f1": 0.71
+  }
+}
